@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Panel Line 1</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { 
+            width: 100%; padding: 25px; margin: 10px 0; 
+            font-size: 1.2rem; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer;
+            transition: 0.2s;
+        }
+        button:active { transform: scale(0.98); opacity: 0.8; }
+        .btn-qc { background: #d63031; }
+        .btn-maint { background: #fdcb6e; color: #2d3436; }
+        .btn-ppc { background: #0984e3; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>PANGGILAN PIC TERKAIT</h2>
+        <button class="btn-qc" onclick="kirim('QC')">🚨 PANGGIL QC</button>
+        <button class="btn-maint" onclick="kirim('MAINTENANCE')">🛠️ PANGGIL MAINTENANCE</button>
+        <button class="btn-ppc" onclick="kirim('PPC')">📦 PANGGIL PPC</button>
+    </div>
+
+    <script>
+        function kirim(grup) {
+            // GANTI URL DI BAWAH INI DENGAN URL WEB APP ANDA
+            const webAppUrl = "https://script.google.com/macros/s/AKfycbz1G89AIrK-I_IWWecF60Zr9ZL67vWux9Yjruqc2BoYqL4VcEvsma0zQWNbnv41P7RF/exec";
+
+            fetch(webAppUrl, {
+                method: "POST",
+                mode: "no-cors",
+                body: JSON.stringify({ grup: grup })
+            })
+            .then(() => alert("Panggilan " + grup + " terkirim!"))
+            .catch(err => alert("Gagal mengirim: " + err));
+        }
+    </script>
+</body>
+</html>
